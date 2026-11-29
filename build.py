@@ -109,7 +109,7 @@ RESORT = {"@type": "Resort", "@id": BASE + "/#resort", "name": "Coco's Inn Resor
           "telephone": "+91-9167562668", "email": "admin@cocosinn.com",
           "address": {"@type": "PostalAddress", "streetAddress": "Barshive, Near Kashid Beach, Tal. Murud",
                       "addressLocality": "Kashid", "addressRegion": "Maharashtra", "postalCode": "402202", "addressCountry": "IN"}}
-ROOM_AMEN = ["Air conditioning", "Television", "Mini cooler", "Electric kettle", "Hair dryer", "Intercom", "Free Wi-Fi"]
+ROOM_AMEN = ["Air conditioning", "Television", "Electric kettle", "Hair dryer", "Intercom", "Free Wi-Fi"]
 def room(name, desc, extra_amen=(), occ=None):
     r = {"@type": "HotelRoom", "name": name, "description": desc, "containedInPlace": {"@id": BASE + "/#resort"},
          "bed": {"@type": "BedDetails", "typeOfBed": "King", "numberOfBeds": 1},
