@@ -30,7 +30,7 @@ PAGES = {
     "reach": ("/how-to-reach/", "How to Reach Coco's Inn Resort, Kashid — Road & Ferry",
               "Directions to Coco's Inn Resort in Barshiv, 2.6 km from Kashid Beach on the Alibaug–Murud coastal road, by road or by ferry from Mumbai."),
     "gallery": ("/gallery/", "Photo Gallery | Coco's Inn Resort, Kashid Beach Alibaug",
-                "See Coco's Inn Resort near Kashid Beach — aerial views, pools, rooms, dining and Konkan sunsets."),
+                "Photos of Coco's Inn Resort near Kashid Beach, Alibaug: aerial views, the pool, sea view rooms, the duplex family room, dining and Konkan sunsets."),
     "about": ("/about/", "About Coco's Inn Resort — Coastal Retreat near Kashid, Alibaug",
               "Coco's Inn Resort is a coastal retreat near Kashid Beach, Alibaug, with ocean views, modern amenities and warm Konkan hospitality."),
     "journal": ("/journal/", "Journal — Kashid & Alibaug Travel Guides | Coco's Inn Resort",
@@ -103,6 +103,7 @@ after_main = after_main.replace("page_location:location.hash||'#/home'", "page_l
 after_main = re.sub(r"\n\s*window\.addEventListener\('hashchange',\(\)=>\{l\.classList\.remove\('hide'\);setTimeout\(\(\)=>l\.classList\.add\('hide'\),450\)\}\);", "", after_main)
 
 LASTMOD = {p: "2026-11-21" for p in ["/rooms/", "/dining/", "/things-to-do/", "/how-to-reach/", "/contact/"]}
+LASTMOD.update({p: "2026-11-30" for p in ["/rooms/", "/events/", "/gallery/"]})
 
 # ---------- 3b. page-specific structured data (facts as shown on each page) ----------
 RESORT = {"@type": "Resort", "@id": BASE + "/#resort", "name": "Coco's Inn Resort", "url": BASE + "/",
@@ -138,6 +139,10 @@ PAGE_SCHEMA = {
             attraction("Korlai Fort & Lighthouse", "Cliff-top fort ruins and a lighthouse with sweeping Arabian Sea views.", 15),
             attraction("Revdanda Fort", "Former Portuguese stronghold, now ruins overgrown with greenery, with ocean views.", 20),
             attraction("Birla Mandir, Salav", "Marble temple dedicated to Lord Ganesh, with sea views and landscaped gardens.", 22)])]}],
+    "events": [{"@context": "https://schema.org", "@type": "EventVenue", "name": "Coco's Inn Resort — Weddings & Events",
+                "url": BASE + "/events/", "telephone": "+91-9167562668", "address": RESORT["address"],
+                "containedInPlace": {"@id": BASE + "/#resort"},
+                "description": "Weddings, celebrations, conferences and team offsites at Coco's Inn Resort near Kashid Beach, Alibaug."}],
     "contact": [{"@context": "https://schema.org", "@type": "ContactPage", "url": BASE + "/contact/",
                  "mainEntity": dict(RESORT, contactPoint=[
                      {"@type": "ContactPoint", "telephone": "+91-9167562668", "contactType": "reservations", "areaServed": "IN", "availableLanguage": ["en", "hi", "mr"]},
