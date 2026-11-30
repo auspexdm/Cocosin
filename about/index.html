@@ -594,8 +594,8 @@ src="https://www.facebook.com/tr?id=2267866783961992&ev=PageView&noscript=1"
 
 <script>
 // ---------- multi-page nav (replaces old hash router) ----------
-const pages=["home", "rooms", "dining", "events", "things", "reach", "gallery", "about", "journal", "journal-kashid", "contact"];
-const PATHS={"home": "/", "rooms": "/rooms/", "dining": "/dining/", "events": "/events/", "things": "/things-to-do/", "reach": "/how-to-reach/", "gallery": "/gallery/", "about": "/about/", "journal": "/journal/", "journal-kashid": "/journal/kashid-beach-family-trip-guide/", "contact": "/contact/"};
+const pages=["home", "rooms", "dining", "events", "things", "reach", "gallery", "about", "journal", "journal-kashid", "journal-xmas", "contact"];
+const PATHS={"home": "/", "rooms": "/rooms/", "dining": "/dining/", "events": "/events/", "things": "/things-to-do/", "reach": "/how-to-reach/", "gallery": "/gallery/", "about": "/about/", "journal": "/journal/", "journal-kashid": "/journal/kashid-beach-family-trip-guide/", "journal-xmas": "/journal/christmas-new-year-kashid-beach/", "contact": "/contact/"};
 const CURRENT=document.body.dataset.page||'home';
 // old #/section links still work: send them to the real page
 (function(){const h=(location.hash||'').replace('#/','');if(h&&PATHS[h]&&PATHS[h]!==location.pathname)location.replace(PATHS[h]);})();

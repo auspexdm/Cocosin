@@ -37,6 +37,8 @@ PAGES = {
                 "Travel guides and local tips for Kashid Beach and Alibaug from Coco's Inn Resort: family trips, day trips, food and where to stay."),
     "journal-kashid": ("/journal/kashid-beach-family-trip-guide/", "Kashid Beach Family Trip Guide: Stay, Eat & Things to Do",
                        "Planning a family trip to Kashid Beach? Where to stay 2.6 km from the beach, where to eat, and day trips to Murud-Janjira and Phansad."),
+    "journal-xmas": ("/journal/christmas-new-year-kashid-beach/", "Christmas & New Year at Kashid Beach (2026) | Coco's Inn",
+                     "Plan Christmas or New Year 2026 near Kashid Beach, Alibaug: holiday dates, getting there, a 3-day plan, festive food and booking tips."),
     "contact": ("/contact/", "Contact & Booking | Coco's Inn Resort, Kashid Beach",
                 "Call or WhatsApp +91 91675 62668 to book Coco's Inn Resort, Barshive, near Kashid Beach, Tal. Murud, Raigad 402202."),
 }
@@ -103,6 +105,8 @@ after_main = after_main.replace("page_location:location.hash||'#/home'", "page_l
 after_main = re.sub(r"\n\s*window\.addEventListener\('hashchange',\(\)=>\{l\.classList\.remove\('hide'\);setTimeout\(\(\)=>l\.classList\.add\('hide'\),450\)\}\);", "", after_main)
 
 LASTMOD = {p: "2026-11-21" for p in ["/rooms/", "/dining/", "/things-to-do/", "/how-to-reach/", "/contact/"]}
+PUBDATE = {"journal-xmas": "2026-11-30"}
+LASTMOD.update({"/journal/christmas-new-year-kashid-beach/": "2026-11-30", "/journal/": "2026-11-30"})
 LASTMOD.update({p: "2026-11-30" for p in ["/rooms/", "/events/", "/gallery/"]})
 
 # ---------- 3b. page-specific structured data (facts as shown on each page) ----------
@@ -175,7 +179,7 @@ def page_head(key):
             crumb["itemListElement"].insert(1, {"@type": "ListItem", "position": 2, "name": "Journal", "item": BASE + "/journal/"})
             crumb["itemListElement"][2]["position"] = 3
             extra.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": desc,
-                          "image": BASE + "/assets/img/15a1587e6f95.webp", "datePublished": "2026-11-20", "dateModified": "2026-11-20",
+                          "image": BASE + "/assets/img/15a1587e6f95.webp", "datePublished": PUBDATE.get(key, "2026-11-20"), "dateModified": PUBDATE.get(key, "2026-11-20"),
                           "inLanguage": "en-IN", "author": {"@type": "Organization", "name": "Coco's Inn Resort"},
                           "publisher": {"@type": "Organization", "name": "Coco's Inn Resort", "url": BASE + "/"},
                           "mainEntityOfPage": url})
