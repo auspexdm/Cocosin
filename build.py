@@ -19,24 +19,24 @@ PAGES = {
     # key: (path, title, description)
     "home": ("/", "Coco's Inn Resort — Coastal Comfort Near Kashid Beach | Alibaug",
              "Coco's Inn Resort — coastal comfort with a touch of luxury just 2.6 km from Kashid Beach, Alibaug. Sea view rooms, Kokani dining, events & weddings."),
-    "rooms": ("/rooms/", "Rooms & Suites near Kashid Beach | Coco's Inn Resort, Alibaug",
-              "Sea view rooms and suites at Coco's Inn Resort, 2.6 km from Kashid Beach. Ideal for families, couples and groups. Book direct for the best rates."),
+    "rooms": ("/rooms/", "Sea View Rooms near Kashid Beach | Coco's Inn Resort",
+              "Sea view rooms and a duplex family room that sleeps 4, just 2.6 km from Kashid Beach, Alibaug. Pool, Kokani dining. Book direct or WhatsApp us."),
     "dining": ("/dining/", "Restaurant near Kashid Beach — Kokani Dining | Coco's Inn",
                "Multi-cuisine and Kokani dining at Coco's Inn Resort near Kashid Beach, Alibaug — fresh coastal seafood, local flavours and relaxed resort dining."),
     "events": ("/events/", "Weddings, Events & Offsites near Kashid Beach | Coco's Inn",
                "Host weddings, celebrations, conferences and team offsites at Coco's Inn Resort near Kashid Beach, Alibaug. Enquire for dates and packages."),
     "things": ("/things-to-do/", "Things to Do near Kashid Beach & Murud | Coco's Inn Resort",
                "Explore Kashid Beach, Murud-Janjira Fort, Phansad Wildlife Sanctuary and more from Coco's Inn Resort in Barshiv, near Kashid, Alibaug."),
-    "reach": ("/how-to-reach/", "How to Reach Coco's Inn Resort, Kashid — Road & Ferry",
-              "Directions to Coco's Inn Resort in Barshiv, 2.6 km from Kashid Beach on the Alibaug–Murud coastal road, by road or by ferry from Mumbai."),
+    "reach": ("/how-to-reach/", "How to Reach Kashid from Mumbai & Pune | Coco's Inn",
+              "Mumbai to Kashid is about 130–140 km (3.5–4 hrs) by road, or ferry to Mandwa and drive. Routes from Mumbai and Pune to Coco's Inn, 2.6 km from Kashid Beach."),
     "gallery": ("/gallery/", "Photo Gallery | Coco's Inn Resort, Kashid Beach Alibaug",
                 "Photos of Coco's Inn Resort near Kashid Beach, Alibaug: aerial views, the pool, sea view rooms, the duplex family room, dining and Konkan sunsets."),
     "about": ("/about/", "About Coco's Inn Resort — Coastal Retreat near Kashid, Alibaug",
               "Coco's Inn Resort is a coastal retreat near Kashid Beach, Alibaug, with ocean views, modern amenities and warm Konkan hospitality."),
     "journal": ("/journal/", "Journal — Kashid & Alibaug Travel Guides | Coco's Inn Resort",
                 "Travel guides and local tips for Kashid Beach and Alibaug from Coco's Inn Resort: family trips, day trips, food and where to stay."),
-    "journal-kashid": ("/journal/kashid-beach-family-trip-guide/", "Kashid Beach Family Trip Guide: Stay, Eat & Things to Do",
-                       "Planning a family trip to Kashid Beach? Where to stay 2.6 km from the beach, where to eat, and day trips to Murud-Janjira and Phansad."),
+    "journal-kashid": ("/journal/kashid-beach-family-trip-guide/", "Kashid Beach Guide 2026: How to Reach, Best Time & Stay",
+                       "Kashid Beach guide: distance from Mumbai, best time to visit, things to do, day trips to Murud-Janjira and Phansad, and where to stay 2.6 km away."),
     "journal-xmas": ("/journal/christmas-new-year-kashid-beach/", "Christmas & New Year at Kashid Beach (2026) | Coco's Inn",
                      "Plan Christmas or New Year 2026 near Kashid Beach, Alibaug: holiday dates, getting there, a 3-day plan, festive food and booking tips."),
     "contact": ("/contact/", "Contact & Booking | Coco's Inn Resort, Kashid Beach",
@@ -106,8 +106,10 @@ after_main = re.sub(r"\n\s*window\.addEventListener\('hashchange',\(\)=>\{l\.cla
 
 LASTMOD = {p: "2026-11-21" for p in ["/rooms/", "/dining/", "/things-to-do/", "/how-to-reach/", "/contact/"]}
 PUBDATE = {"journal-xmas": "2026-11-30"}
+MODDATE = {"journal-kashid": "2026-12-03"}
 LASTMOD.update({"/journal/christmas-new-year-kashid-beach/": "2026-11-30", "/journal/": "2026-11-30"})
 LASTMOD.update({p: "2026-11-30" for p in ["/rooms/", "/events/", "/gallery/"]})
+LASTMOD.update({p: "2026-12-03" for p in ["/rooms/", "/how-to-reach/", "/journal/kashid-beach-family-trip-guide/"]})
 
 # ---------- 3b. page-specific structured data (facts as shown on each page) ----------
 RESORT = {"@type": "Resort", "@id": BASE + "/#resort", "name": "Coco's Inn Resort", "url": BASE + "/",
@@ -179,7 +181,7 @@ def page_head(key):
             crumb["itemListElement"].insert(1, {"@type": "ListItem", "position": 2, "name": "Journal", "item": BASE + "/journal/"})
             crumb["itemListElement"][2]["position"] = 3
             extra.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": desc,
-                          "image": BASE + "/assets/img/15a1587e6f95.webp", "datePublished": PUBDATE.get(key, "2026-11-20"), "dateModified": PUBDATE.get(key, "2026-11-20"),
+                          "image": BASE + "/assets/img/15a1587e6f95.webp", "datePublished": PUBDATE.get(key, "2026-11-20"), "dateModified": MODDATE.get(key, PUBDATE.get(key, "2026-11-20")),
                           "inLanguage": "en-IN", "author": {"@type": "Organization", "name": "Coco's Inn Resort"},
                           "publisher": {"@type": "Organization", "name": "Coco's Inn Resort", "url": BASE + "/"},
                           "mainEntityOfPage": url})
