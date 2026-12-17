@@ -39,6 +39,8 @@ PAGES = {
                        "Kashid Beach guide: distance from Mumbai, best time to visit, things to do, day trips to Murud-Janjira and Phansad, and where to stay 2.6 km away."),
     "journal-xmas": ("/journal/christmas-new-year-kashid-beach/", "Christmas & New Year at Kashid Beach (2026) | Coco's Inn",
                      "Plan Christmas or New Year 2026 near Kashid Beach, Alibaug: holiday dates, getting there, a 3-day plan, festive food and booking tips."),
+    "journal-janjira": ("/journal/murud-janjira-fort-from-kashid/", "Murud Janjira Fort from Kashid: Boat Timings & Day Plan",
+                        "Visiting Murud-Janjira Fort from Kashid: reaching Rajpuri jetty, boat timings, the Friday break, what to see inside, and a relaxed day plan from Coco's Inn."),
     "contact": ("/contact/", "Contact & Booking | Coco's Inn Resort, Kashid Beach",
                 "Call or WhatsApp +91 91675 62668 to book Coco's Inn Resort, Barshive, near Kashid Beach, Tal. Murud, Raigad 402202."),
 }
@@ -105,11 +107,12 @@ after_main = after_main.replace("page_location:location.hash||'#/home'", "page_l
 after_main = re.sub(r"\n\s*window\.addEventListener\('hashchange',\(\)=>\{l\.classList\.remove\('hide'\);setTimeout\(\(\)=>l\.classList\.add\('hide'\),450\)\}\);", "", after_main)
 
 LASTMOD = {p: "2026-11-21" for p in ["/rooms/", "/dining/", "/things-to-do/", "/how-to-reach/", "/contact/"]}
-PUBDATE = {"journal-xmas": "2026-11-30"}
-MODDATE = {"journal-kashid": "2026-12-03"}
+PUBDATE = {"journal-xmas": "2026-11-30", "journal-janjira": "2026-12-17"}
+MODDATE = {"journal-kashid": "2026-12-17", "journal-xmas": "2026-12-17"}
 LASTMOD.update({"/journal/christmas-new-year-kashid-beach/": "2026-11-30", "/journal/": "2026-11-30"})
 LASTMOD.update({p: "2026-11-30" for p in ["/rooms/", "/events/", "/gallery/"]})
 LASTMOD.update({p: "2026-12-03" for p in ["/rooms/", "/how-to-reach/", "/journal/kashid-beach-family-trip-guide/"]})
+LASTMOD.update({p: "2026-12-17" for p in ["/journal/", "/journal/murud-janjira-fort-from-kashid/", "/journal/kashid-beach-family-trip-guide/", "/journal/christmas-new-year-kashid-beach/"]})
 
 # ---------- 3b. page-specific structured data (facts as shown on each page) ----------
 RESORT = {"@type": "Resort", "@id": BASE + "/#resort", "name": "Coco's Inn Resort", "url": BASE + "/",
