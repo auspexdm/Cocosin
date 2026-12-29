@@ -155,8 +155,7 @@ PAGE_SCHEMA = {
                 "description": "Weddings, celebrations, conferences and team offsites at Coco's Inn Resort near Kashid Beach, Alibaug."}],
     "contact": [{"@context": "https://schema.org", "@type": "ContactPage", "url": BASE + "/contact/",
                  "mainEntity": dict(RESORT, contactPoint=[
-                     {"@type": "ContactPoint", "telephone": "+91-9167562668", "contactType": "reservations", "areaServed": "IN", "availableLanguage": ["en", "hi", "mr"]},
-                     {"@type": "ContactPoint", "telephone": "+91-9167562468", "contactType": "reservations", "areaServed": "IN"}])}],
+                     {"@type": "ContactPoint", "telephone": "+91-9167562668", "contactType": "reservations", "areaServed": "IN", "availableLanguage": ["en", "hi", "mr"]}])}],
 }
 
 # ---------- 4. per-page head ----------
